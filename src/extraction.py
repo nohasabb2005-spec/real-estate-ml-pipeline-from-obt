@@ -10,10 +10,25 @@ password = os.getenv("DB_PASSWORD")
 host = os.getenv("DB_HOST")
 port = os.getenv("DB_PORT")
 db_name = os.getenv("DB_NAME")
-engine=create_engine( f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db_name}")
+url=f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db_name}"
 
-#Extraction de OBT depuis ml_schema
-df=pd.read_sql("select * from ml_schema.ml_annonces",engine)
-print(df.head())
+def extract_data():
 
-df.to_csv("data/raw/raw_brute.csv",index=False)
+    engine = create_engine(url)
+
+    query = """
+    SELECT *
+    FROM ml_schema.ml_annonces
+    """
+
+    df = pd.read_sql(query, engine)
+
+    print("Data extracted successfully")
+    print(df.shape)
+
+    return df
+
+
+if __name__ == "__main__":
+    df = extract_data()
+    print(df.head())

@@ -4,6 +4,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
 from imblearn.over_sampling import SMOTE
+from src.extraction import extract_data
 
 
 def clean_annee(df,annee_col):
@@ -49,18 +50,18 @@ def encoding_and_scaling(X_train,X_test):
        X_test_processed=preprocessor.transform(X_test)
        return X_train_processed,X_test_processed,preprocessor
 
+from imblearn.over_sampling import RandomOverSampler
 
-def smote(X_train,Y_train):
-      #Gestion du déséquilibre des classes
-      smote=SMOTE(random_state=42)
-      x_res,y_res=smote.fit_resample(X_train,Y_train)
-      return x_res,y_res
+def apply_oversampling(X_train, Y_train):
+    ros = RandomOverSampler(random_state=42)
+    X_res, Y_res = ros.fit_resample(X_train, Y_train)
+    return X_res, Y_res
 
 
 if __name__ == "__main__":
 
     # Charger les données
-    df = pd.read_csv("data/raw/raw_brute.csv")
+    df =pd.read_csv("data/raw/raw_modifies.csv")
 
     print("Dataset chargé :", df.shape)
 
@@ -73,7 +74,7 @@ if __name__ == "__main__":
     print("Nettoyage terminé")
 
     # Split
-    X_train, X_test, y_train, y_test = split_data(
+    X_train, X_test, Y_train, Y_test = split_data(
         df,
         prix_col="prix"
     )
@@ -88,6 +89,9 @@ if __name__ == "__main__":
 
     print("Encoding + Scaling terminés")
 
+    
+
     # Affichage dimensions
     print("Train shape :", X_train_processed.shape)
     print("Test shape :", X_test_processed.shape)
+   
