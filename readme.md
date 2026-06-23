@@ -1,4 +1,3 @@
-Voici un README.md simple et professionnel pour ton projet :
 
 ````markdown
 # Real Estate ML Pipeline
